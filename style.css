@@ -1,0 +1,348 @@
+/* ==========================================================================
+   PALETA DE CORES INTEGRADA (Nova Identidade Visual - App Serviços)
+   ========================================================================== */
+   :root {
+    --azul-vibrante: #0066cc;    /* Azul Real Vibrante do banner esquerdo */
+    --azul-noturno: #1a2536;     /* Azul Escuro Noturno do bloco direito */
+    --azul-escuro: #003333;      /* Mantido para coerência com o portal */
+    --verde-menta: #008060;      /* Tom de conversão e sucesso */
+    --verde-suave: #edfdf7;      /* Fundo para caixas de aceite jurídico */
+    --branco-card: #ffffff;      /* Fundo limpo dos blocos de conteúdo */
+    --texto-principal: #1a1a1a;  /* Cor para leitura de alta visibilidade */
+    --texto-suave: #555555;      /* Subtítulos, descrições e assinaturas */
+    --cinza-borda: #cbd5e0;     /* Divisores estruturais leves */
+    --cinza-fundo: #f8fafc;      /* Fundo neutro para caixas de texto */
+}
+
+/* ==========================================================================
+   ESTILOS GERAIS DE ESTRUTURA E LAYOUT
+   ========================================================================== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--azul-noturno);
+    color: var(--texto-principal);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.card {
+    background-color: var(--branco-card);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   CABECALHO E RODAPE DO ECOSSISTEMA
+   ========================================================================== */
+.header-site {
+    background-color: #111924; /* Variação mais profunda do azul noturno */
+    color: var(--branco-card);
+    padding: 25px 0;
+    text-align: center;
+    border-bottom: 2px solid var(--azul-vibrante);
+}
+
+.header-container h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.header-site .slogan {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+    color: #a0aec0;
+}
+
+.footer-site {
+    background-color: #111924;
+    color: #a0aec0;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   FORMULARIO DE ACESSO E ENTRADAS DE DADO
+   ========================================================================== */
+.titulo-secao {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: var(--azul-vibrante);
+    font-size: 22px;
+    border-bottom: 2px solid var(--cinza-borda);
+    padding-bottom: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+    font-family: inherit;
+    background-color: #fcfdfd;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--azul-vibrante);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2);
+}
+
+.checkbox-group {
+    background-color: #f0f4f8;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 25px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border-left: 4px solid var(--azul-vibrante);
+}
+
+.checkbox-group input {
+    margin-top: 4px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ==========================================================================
+   SISTEMA DE ABAS FLUIDAS
+   ========================================================================== */
+.abas {
+    display: flex;
+    border-bottom: 2px solid var(--cinza-borda);
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+.aba-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    color: #718096;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.aba-btn:hover { color: var(--azul-vibrante); }
+
+.aba-btn.ativa {
+    border-bottom-color: var(--azul-vibrante);
+    color: var(--azul-vibrante);
+}
+
+.instrucoes-instrumento {
+    background-color: var(--cinza-fundo);
+    padding: 15px 20px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--azul-vibrante);
+}
+
+.instrucoes-instrumento h3 { margin: 0 0 5px 0; font-size: 16px; color: var(--azul-noturno); }
+.instrucoes-instrumento p { margin: 0; font-size: 14px; color: var(--texto-suave); }
+
+/* ==========================================================================
+   INTERACAO DAS COMPETENCIAS (ESTILO LINKEDIN)
+   ========================================================================== */
+.label-interno {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.grid-competencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.comp-tag {
+    background-color: #f0f2f5;
+    border: 1px solid #dcdfe4;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    color: #4a5568;
+    transition: all 0.15s ease;
+}
+
+.comp-tag:hover {
+    background-color: #e2e5e9;
+    color: var(--texto-principal);
+}
+
+/* Estado Ativo quando clicado e selecionado pelo usuário */
+.comp-tag.selecionada {
+    background-color: var(--azul-vibrante) !important;
+    color: var(--branco-card) !important;
+    border-color: var(--azul-vibrante) !important;
+    box-shadow: 0 2px 6px rgba(0, 102, 204, 0.3);
+}
+
+/* ==========================================================================
+   BOTOES E INTERFACES DE CLIQUE
+   ========================================================================== */
+.btn-principal {
+    background-color: var(--verde-menta);
+    color: var(--branco-card);
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-principal:hover { background-color: #00664d; }
+
+.btn-secundario {
+    background-color: var(--azul-vibrante);
+    color: var(--branco-card);
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-secundario:hover { background-color: #0052a3; }
+
+.btn-voltar {
+    background-color: #718096;
+    color: var(--branco-card);
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-voltar:hover { background-color: #4a5568; }
+
+.btn-central {
+    display: block;
+    margin: 35px auto 10px auto;
+}
+
+/* ==========================================================================
+   ESTRUTURA E FORMATACAO DO DOCUMENTO IMPRESSO (BRIEFING)
+   ========================================================================== */
+.cabecalho-relatorio {
+    text-align: center;
+    border-bottom: 2px solid var(--azul-vibrante);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-relatorio h2 { margin: 0; font-size: 24px; color: var(--azul-vibrante); }
+.sub-relatorio { margin: 4px 0; font-weight: bold; font-size: 16px; color: var(--texto-suave); }
+.profissional-assinatura { margin: 2px 0 0 0; font-size: 14px; font-style: italic; color: var(--texto-suave); }
+
+.bloco-dados {
+    background-color: var(--cinza-fundo);
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    border: 1px solid var(--cinza-borda);
+}
+.bloco-dados p { margin: 6px 0; font-size: 15px; }
+
+.conteudo-demanda-bloco { margin-bottom: 30px; }
+.titulo-grafico { font-size: 18px; color: var(--azul-vibrante); margin-bottom: 12px; }
+
+.caixa-texto-relatorio {
+    background-color: #fafbfc;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 6px;
+    padding: 20px;
+    font-size: 15px;
+    white-space: pre-wrap; /* Preserva as quebras de linha digitadas */
+    color: #2d3748;
+    min-height: 100px;
+}
+
+.termos-aceite {
+    background-color: var(--verde-suave);
+    border-left: 5px solid var(--verde-menta);
+    padding: 15px;
+    margin-top: 35px;
+    font-size: 13px;
+    border-radius: 0 6px 6px 0;
+}
+.termos-aceite p { margin: 4px 0; color: #14532d; }
+
+.botoes-acao {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+/* Auxiliares Ocultadores */
+.hidden { display: none !important; }
+
+/* Regras de midia especificas para salvamento e geracao de PDFs limpos */
+@media print {
+    .no-print, .header-site, .footer-site, .botoes-acao, nav { display: none !important; }
+    body { background-color: #ffffff; color: #000000; padding: 0; margin: 0; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .card { box-shadow: none; padding: 0; border: none; margin-bottom: 0; }
+    .caixa-texto-relatorio { background-color: #ffffff; border: 1px solid #a0aec0; }
+    .bloco-dados { background-color: #ffffff; border: 1px solid #a0aec0; }
+}

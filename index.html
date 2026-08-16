@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toda a Vida da Gente - Solicitação de Serviços</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO DO SITE (Identidade Visual Moderna) -->
+    <header class="header-site no-print">
+        <div class="header-container">
+            <h1>Toda a Vida da Gente</h1>
+            <p class="slogan">💼 Central Integrada de Serviços e Demandas Intelectuais</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- TELA 1: CADASTRO INICIAL E RESGUARDO JURÍDICO -->
+        <section id="tela-cadastro" class="card no-print">
+            <h2 class="titulo-secao">Identificação do Solicitante</h2>
+            <form id="form-cadastro">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp (com DDD):</label>
+                        <input type="tel" id="whatsapp" placeholder="(16) 99999-9999" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-mail de Contato:</label>
+                    <input type="email" id="email" required autocomplete="off">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="autorizacao" required>
+                    <label for="autorizacao">
+                        Declaro autorização expressa para o processamento destas informações. Consinto o compartilhamento desta demanda com o canal profissional do Toda a Vida da Gente para fins de triagem técnica e orçamento.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-principal">Acessar Painel de Serviços</button>
+            </form>
+        </section>
+
+        <!-- TELA 2: HUB DE INTENÇÕES (SISTEMA DE TRIAGEM POR ABAS) -->
+        <section id="tela-sistema" class="card hidden no-print">
+            <nav class="abas">
+                <button class="aba-btn ativa" onclick="mudarAba('software')">1. Fábrica de Software</button>
+                <button class="aba-btn" onclick="mudarAba('midia')">2. Produção de Mídia</button>
+                <button class="aba-btn" onclick="mudarAba('competencias')">3. Demais Serviços (LinkedIn)</button>
+            </nav>
+
+            <!-- ABA 1: FÁBRICA DE SOFTWARE -->
+            <div id="conteudo-software" class="aba-conteudo">
+                <div class="instrucoes-instrumento">
+                    <h3>Demanda Tecnológica e Soluções Customizadas</h3>
+                    <p>Descreva em formato de <strong>Narrativa Livre</strong> a sua dor operacional, o problema do seu negócio e como você imagina o software ideal.</p>
+                </div>
+                <div class="form-group">
+                    <label for="narrativa-livre">Sua Narrativa Livre:</label>
+                    <textarea id="narrativa-livre" rows="8" placeholder="Digite aqui detalhadamente o seu problema e o que você idealiza para a solução..." required></textarea>
+                </div>
+                <button type="button" class="btn-principal btn-central" onclick="consolidarSolicitacao('Fábrica de Software')">Gerar Solicitação</button>
+            </div>
+
+            <!-- ABA 2: PRODUÇÃO DE MÍDIA -->
+            <div id="conteudo-midia" class="aba-conteudo hidden">
+                <div class="instrucoes-instrumento">
+                    <h3>Sugestão de Pauta e Temas para Vídeos</h3>
+                    <p>Indique temas, dúvidas conceituais ou dilemas psicopedagógicos/psicanalíticos para nossos canais educativos.</p>
+                </div>
+                <div class="form-group">
+                    <label for="sugestao-pauta">Tema ou Pergunta para os Vídeos:</label>
+                    <textarea id="sugestao-pauta" rows="6" placeholder="Escreva sobre o assunto que gostaria de ver respondido em nossos formatos curtos ou longos..." required></textarea>
+                </div>
+                <button type="button" class="btn-principal btn-central" onclick="consolidarSolicitacao('Produção de Mídia')">Gerar Solicitação</button>
+            </div>
+
+            <!-- ABA 3: CONSULTORIA DE COMPETÊNCIAS (LINKEDIN) -->
+            <div id="conteudo-competencias" class="aba-conteudo hidden">
+                <div class="instrucoes-instrumento">
+                    <h3>Catálogo Interativo de Serviços Prestados</h3>
+                    <p>Selecione as competências profissionais desejadas e digita sua pergunta ou necessidade de consultoria.</p>
+                </div>
+                
+                <label class="label-interno">Selecione as Competências (Clique para marcar):</label>
+                <div class="grid-competencias">
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Desenvolvimento web</button>
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Desenvolvimento de software personalizado</button>
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Treinamento</button>
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Pesquisa</button>
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Consultoria de finanças</button>
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Consultoria educacional</button>
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Desenvolvimento de aplicativos</button>
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Consultoria de negócios</button>
+                    <button type="button" class="comp-tag" onclick="alternarTag(this)">Diversidade e Inclusão</button>
+                </div>
+
+                <div class="form-group" style="margin-top: 20px;">
+                    <label for="detalhe-consultoria">Descreva sua Necessidade ou Dúvida:</label>
+                    <textarea id="detalhe-consultoria" rows="5" placeholder="Explique resumidamente o que você precisa em relação às competências marcadas..." required></textarea>
+                </div>
+                <button type="button" class="btn-principal btn-central" onclick="consolidarSolicitacao('Consultoria de Competências')">Gerar Solicitação</button>
+            </div>
+        </section>
+
+        <!-- TELA 3: ORDEM DE SERVIÇO / BRIEFING FINAL -->
+        <section id="tela-relatorio" class="card hidden">
+            <div class="cabecalho-relatorio">
+                <h2>Ordem de Serviço & Briefing Técnico</h2>
+                <p class="sub-relatorio" id="relatorio-tipo-servico">Tipo: Carregando...</p>
+                <p class="profissional-assinatura">Prof. Augusto Cesar Corrêa Neto - Storytelling de Domínio & Clínica</p>
+            </div>
+
+            <div id="dados-solicitante" class="bloco-dados"></div>
+            
+            <div class="conteudo-demanda-bloco">
+                <h3 class="titulo-grafico">Escopo Detalhado da Demanda</h3>
+                <div id="texto-demanda-consolidado" class="caixa-texto-relatorio"></div>
+            </div>
+
+            <div id="registro-legal" class="termos-aceite"></div>
+
+            <div class="botoes-acao no-print">
+                <button class="btn-principal" onclick="window.print()">Salvar como PDF / Imprimir</button>
+                <button class="btn-secundario" onclick="enviarWhatsApp()">Enviar via WhatsApp</button>
+                <button class="btn-voltar" onclick="reiniciarApp()">Nova Solicitação</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ ESTILIZADO -->
+    <footer class="footer-site no-print">
+        <p>2026 - © Prof Augusto Cesar - Atendimento Remoto - Toda a Vida da Gente.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
