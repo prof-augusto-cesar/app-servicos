@@ -168,7 +168,10 @@ function enviarWhatsApp() {
     // CORREÇÃO AQUI: Note o uso estrito de CRASES (`) e o símbolo $ antes das chaves
     // const urlLink = `https://wa.me/{numeroProfissional}?text=${encodeURIComponent(textoMensagem)}`;
     // CORREÇÃO: Sem a barra '/' depois do número profissional e antes do '?'
-    const urlLink = "https://wa.me" + numeroProfissional + "?text=" + encodeURIComponent(textoMensagem);
+    // const urlLink = "https://wa.me" + numeroProfissional + "?text=" + encodeURIComponent(textoMensagem);
+    // CORREÇÃO DEFINITIVA: Adicionada a barra "/" logo após o "me"
+    const urlLink = "https://wa.me/" + numeroProfissional + "?text=" + encodeURIComponent(textoMensagem);
+
     
     // Abre a API oficial do WhatsApp em uma nova aba com a sintaxe corrigida e segura
     window.open(urlLink, '_blank');
