@@ -152,25 +152,27 @@ function exibirRelatorioFinal() {
 // INTEGRAÇÃO COM WHATSAPP PROFISSIONAL E ROTINAS DE REINICIALIZAÇÃO
 // ==========================================================================
 
-function enviarWhatsApp(e) {
-    if (e) { e.preventDefault(); e.stopPropagation(); }
-    // (Restante do código original de montagem da mensagem preservado...)
+function enviarWhatsApp() {
     // Código de país 55 + DDD 16 + seu número real configurado no prontuário
     const numeroProfissional = "5516991110376"; 
     
     // Monta o resumo executivo estruturado com formatação nativa para leitura no celular
     const textoMensagem = `*Toda a Vida da Gente - Nova Demanda de Serviço*\n\n` +
-                          `*Canal:* ${tipoServicoSelecionado}\n` +
-                          `*Solicitante:* ${dadosUsuario.nome}\n` +
-                          `*Contatos:* ${dadosUsuario.whatsapp} | ${dadosUsuario.email}\n\n` +
-                          `*AUTORIZAÇÃO EXPRESSA:* Registrada eletronicamente em ${dadosUsuario.timestamp}.\n\n` +
-                          `*ESCOPO DA DEMANDA:* \n_"${escopoDemandaConsolidado.substring(0, 700)}${escopoDemandaConsolidado.length > 700 ? '...' : ''}"_\n\n` +
-                          `_Nota técnica: O briefing detalhado e os termos jurídicos foram impressos em PDF localmente na tela do usuário._`;
-                          
-    // Substitua a linha antiga pela sintaxe corrigida e segura abaixo:
-    const urlLink = `https://wa.me{numeroProfissional}?text=${encodeURIComponent(textoMensagem)}`;
+    `*Canal:* ${tipoServicoSelecionado}\n` +
+    `*Solicitante:* ${dadosUsuario.nome}\n` +
+    `*Contatos:* ${dadosUsuario.whatsapp} | ${dadosUsuario.email}\n\n` +
+    `*AUTORIZAÇÃO EXPRESSA:* Registrada eletronicamente em ${dadosUsuario.timestamp}.\n\n` +
+    `*ESCOPO DA DEMANDA:* \n_"${escopoDemandaConsolidado.substring(0, 700)}${escopoDemandaConsolidado.length > 700 ? '...' : ''}"_\n\n` +
+    `_Nota técnica: O briefing detalhado e os termos jurídicos foram impressos em PDF localmente na tela do usuário._`;
+    
+    // CORREÇÃO AQUI: Note o uso estrito de CRASES (`) e o símbolo $ antes das chaves
+    // const urlLink = `https://wa.me/{numeroProfissional}?text=${encodeURIComponent(textoMensagem)}`;
+    // CORREÇÃO: Sem a barra '/' depois do número profissional e antes do '?'
+    const urlLink = "https://wa.me" + numeroProfissional + "?text=" + encodeURIComponent(textoMensagem);
+    
+    // Abre a API oficial do WhatsApp em uma nova aba com a sintaxe corrigida e segura
     window.open(urlLink, '_blank');
-}
+   }
 
 function reiniciarApp() {
     // Reseta por completo os formulários de entrada de dados
