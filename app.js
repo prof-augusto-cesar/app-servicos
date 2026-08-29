@@ -152,7 +152,9 @@ function exibirRelatorioFinal() {
 // INTEGRAÇÃO COM WHATSAPP PROFISSIONAL E ROTINAS DE REINICIALIZAÇÃO
 // ==========================================================================
 
-function enviarWhatsApp() {
+function enviarWhatsApp(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    // (Restante do código original de montagem da mensagem preservado...)
     // Código de país 55 + DDD 16 + seu número real configurado no prontuário
     const numeroProfissional = "5516991110376"; 
     
@@ -165,9 +167,8 @@ function enviarWhatsApp() {
                           `*ESCOPO DA DEMANDA:* \n_"${escopoDemandaConsolidado.substring(0, 700)}${escopoDemandaConsolidado.length > 700 ? '...' : ''}"_\n\n` +
                           `_Nota técnica: O briefing detalhado e os termos jurídicos foram impressos em PDF localmente na tela do usuário._`;
                           
-    // Abre a API oficial do WhatsApp em uma nova aba com a sintaxe corrigida e segura
-    const urlLink = `https://whatsapp.com{numeroProfissional}&text=${encodeURIComponent(textoMensagem)}`;
-
+    // Substitua a linha antiga pela sintaxe corrigida e segura abaixo:
+    const urlLink = `https://wa.me{numeroProfissional}?text=${encodeURIComponent(textoMensagem)}`;
     window.open(urlLink, '_blank');
 }
 
